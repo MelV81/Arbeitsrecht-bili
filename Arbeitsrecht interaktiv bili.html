@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiss Labor Law - Bili Module</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .de-term { color: #2563eb; font-style: italic; font-weight: 500; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .correct-bg { background-color: #dcfce7; border-color: #16a34a; }
+        .wrong-bg { background-color: #fee2e2; border-color: #dc2626; }
+        
+        /* Quiz Styles */
+        .quiz-btn:disabled { cursor: not-allowed; }
+        .quiz-correct { background-color: #dcfce7 !important; border-color: #16a34a !important; color: #166534 !important; font-weight: bold; }
+        .quiz-wrong { background-color: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; opacity: 0.7; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex flex-col md:flex-row overflow-hidden">
+
+    <!-- Sidebar Navigation -->
+    <nav class="w-full md:w-64 bg-slate-900 text-white flex-shrink-0 flex flex-col">
+        <div class="p-6 border-b border-slate-700">
+            <h1 class="font-bold text-xl tracking-tight">Swiss Labor Law</h1>
+            <p class="text-slate-400 text-sm mt-1">Bilingual Module</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <button onclick="showSection('basics')" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-800 flex items-center gap-3 transition-colors bg-slate-800 border-l-4 border-blue-500" id="btn-basics">
+                <i data-lucide="scale" size="18"></i> Basics & Contracts
+            </button>
+            <button onclick="showSection('duties')" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-800 flex items-center gap-3 transition-colors border-l-4 border-transparent" id="btn-duties">
+                <i data-lucide="handshake" size="18"></i> Rights & Duties
+            </button>
+            <button onclick="showSection('money')" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-800 flex items-center gap-3 transition-colors border-l-4 border-transparent" id="btn-money">
+                <i data-lucide="clock" size="18"></i> Time & Money
+            </button>
+            <button onclick="showSection('termination')" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-800 flex items-center gap-3 transition-colors border-l-4 border-transparent" id="btn-termination">
+                <i data-lucide="door-open" size="18"></i> Termination
+            </button>
+            <button onclick="showSection('quiz')" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-800 flex items-center gap-3 transition-colors border-l-4 border-transparent mt-8 text-yellow-400" id="btn-quiz">
+                <i data-lucide="help-circle" size="18"></i> Knowledge Check
+            </button>
+        </div>
+        <div class="p-4 border-t border-slate-700 text-xs text-slate-500">
+            Vocational Education<br>Switzerland
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto p-6 md:p-10 relative">
+        
+        <!-- SECTION 1: BASICS -->
+        <div id="basics" class="section-content fade-in max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold mb-2">Legal Foundations</h2>
+            <p class="text-slate-500 mb-8 text-lg">Understanding the hierarchy of Swiss law.</p>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg">Public Law</h3>
+                        <span class="bg-red-100 text-red-700 text-xs px-2 py-1 rounded font-bold">Mandatory</span>
+                    </div>
+                    <p class="font-bold mb-1">Labor Act <span class="de-term">(Arbeitsgesetz, ArG)</span></p>
+                    <p class="text-sm text-slate-600">Focuses on employee protection: Health, hygiene, and maximum working hours. These rules cannot be changed by contract.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-lg">Private Law</h3>
+                        <span class="bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded font-bold">Negotiable</span>
+                    </div>
+                    <p class="font-bold mb-1">Code of Obligations <span class="de-term">(Obligationenrecht, OR)</span></p>
+                    <p class="text-sm text-slate-600">Regulates the contract between two parties. Deals with salary, holidays, and termination.</p>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold mb-4">Types of Contracts</h3>
+            <div class="space-y-4">
+                <div class="bg-white border border-slate-200 rounded-lg p-4 hover:shadow-md transition cursor-pointer" onclick="toggleDetail('eav')">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold">Individual Labor Contract <span class="de-term">(Einzelarbeitsvertrag, EAV)</span></span>
+                        <i data-lucide="chevron-down" class="text-slate-400"></i>
+                    </div>
+                    <div id="eav" class="hidden mt-3 text-slate-600 text-sm border-t pt-3">
+                        Agreement between one employer and one employee. Can be oral or written. Note: "Oral" means valid, but written is recommended for proof.
+                    </div>
+                </div>
+                
+                <!-- GAV Section with Graphic -->
+                <div class="bg-white border border-slate-200 rounded-lg p-4 hover:shadow-md transition cursor-pointer" onclick="toggleDetail('gav')">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold">Collective Labor Agreement <span class="de-term">(Gesamtarbeitsvertrag, GAV)</span></span>
+                        <i data-lucide="chevron-down" class="text-slate-400"></i>
+                    </div>
+                    <div id="gav" class="hidden mt-3 text-slate-600 text-sm border-t pt-3">
+                        <p class="mb-4">Agreement between trade unions and employer associations. It sets minimum standards for an entire industry.</p>
+                        
+                        <!-- GAV Diagram (Inline SVG) -->
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 flex flex-col items-center overflow-x-auto">
+                            <h4 class="font-bold text-center mb-2">How a GAV Works</h4>
+                            
+                            <svg viewBox="0 0 800 450" class="w-full max-w-3xl" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Defs for markers -->
+                                <defs>
+                                    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                                        <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+                                    </marker>
+                                </defs>
+
+                                <!-- Left Circle (Employers) -->
+                                <circle cx="320" cy="200" r="160" fill="rgba(59, 130, 246, 0.8)" stroke="#1e40af" stroke-width="2" />
+                                <text x="240" y="200" font-family="sans-serif" font-size="18" fill="white" font-weight="bold" text-anchor="middle">Employer</text>
+                                <text x="240" y="225" font-family="sans-serif" font-size="18" fill="white" font-weight="bold" text-anchor="middle">Associations</text>
+                                <text x="240" y="245" font-family="sans-serif" font-size="12" fill="white" opacity="0.9" text-anchor="middle" font-style="italic">(Arbeitgeberverbände)</text>
+
+                                <!-- Right Circle (Employees) -->
+                                <circle cx="480" cy="200" r="160" fill="rgba(249, 115, 22, 0.8)" stroke="#c2410c" stroke-width="2" style="mix-blend-mode: multiply;" />
+                                <text x="560" y="200" font-family="sans-serif" font-size="18" fill="white" font-weight="bold" text-anchor="middle">Trade</text>
+                                <text x="560" y="225" font-family="sans-serif" font-size="18" fill="white" font-weight="bold" text-anchor="middle">Unions</text>
+                                <text x="560" y="245" font-family="sans-serif" font-size="12" fill="white" opacity="0.9" text-anchor="middle" font-style="italic">(Gewerkschaften)</text>
+
+                                <!-- Center Overlap (CLA / GAV) -->
+                                <text x="400" y="190" font-family="sans-serif" font-size="24" fill="white" font-weight="bold" text-anchor="middle" stroke="black" stroke-width="0.5">CLA</text>
+                                <text x="400" y="215" font-family="sans-serif" font-size="14" fill="white" font-weight="bold" text-anchor="middle">(GAV)</text>
+
+                                <!-- Non-organized Left -->
+                                <g transform="translate(20, 150)">
+                                    <rect x="0" y="0" width="100" height="100" fill="none" />
+                                    <!-- Simple Person Icon -->
+                                    <circle cx="50" cy="30" r="10" fill="#cbd5e1" />
+                                    <rect x="35" y="45" width="30" height="40" rx="5" fill="#cbd5e1" />
+                                    <text x="50" y="110" font-family="sans-serif" font-size="12" fill="#334155" font-weight="bold" text-anchor="middle">Non-organized</text>
+                                    <text x="50" y="125" font-family="sans-serif" font-size="12" fill="#334155" text-anchor="middle">Employers</text>
+                                </g>
+
+                                <!-- Non-organized Right -->
+                                <g transform="translate(680, 150)">
+                                    <rect x="0" y="0" width="100" height="100" fill="none" />
+                                    <!-- Simple Person Icon -->
+                                    <circle cx="50" cy="30" r="10" fill="#cbd5e1" />
+                                    <rect x="35" y="45" width="30" height="40" rx="5" fill="#cbd5e1" />
+                                    <text x="50" y="110" font-family="sans-serif" font-size="12" fill="#334155" font-weight="bold" text-anchor="middle">Non-organized</text>
+                                    <text x="50" y="125" font-family="sans-serif" font-size="12" fill="#334155" text-anchor="middle">Employees</text>
+                                </g>
+
+                                <!-- Arrow Down -->
+                                <line x1="400" y1="260" x2="400" y2="350" stroke="#64748b" stroke-width="3" stroke-dasharray="5,5" marker-end="url(#arrowhead)" />
+                                
+                                <!-- Binding Text -->
+                                <text x="400" y="380" font-family="sans-serif" font-size="14" fill="#334155" font-weight="bold" text-anchor="middle">Declared "Generally Binding"</text>
+                                <text x="400" y="400" font-family="sans-serif" font-size="12" fill="#64748b" font-style="italic" text-anchor="middle">by the Federal Council (Bundesrat)</text>
+                                <text x="400" y="420" font-family="sans-serif" font-size="11" fill="#64748b" text-anchor="middle">Rules now apply to everyone outside too!</text>
+                            </svg>
+                            
+                            <p class="text-xs text-slate-500 text-center italic mt-2">The GAV establishes minimum conditions. If declared generally binding, non-organized companies must also follow them.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: DUTIES -->
+        <div id="duties" class="section-content hidden fade-in max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold mb-2">Rights & Duties</h2>
+            <p class="text-slate-500 mb-8 text-lg">The core obligations of both parties.</p>
+
+            <div class="flex flex-col gap-8">
+                <!-- Employee -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i data-lucide="user" class="text-blue-500"></i> The Employee <span class="de-term text-sm ml-2">(Arbeitnehmer)</span>
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex gap-3">
+                            <i data-lucide="check" class="text-green-500 shrink-0" size="20"></i>
+                            <div>
+                                <span class="font-bold">Duty to work personally</span>
+                                <p class="text-sm text-slate-600">You cannot send a friend to do your job.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <i data-lucide="check" class="text-green-500 shrink-0" size="20"></i>
+                            <div>
+                                <span class="font-bold">Duty of Care & Loyalty</span> <span class="de-term text-xs">(Sorgfalts- & Treuepflicht)</span>
+                                <p class="text-sm text-slate-600">Handle machines carefully. Do not work for a competitor (moonlighting/Schwarzarbeit).</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <i data-lucide="check" class="text-green-500 shrink-0" size="20"></i>
+                            <div>
+                                <span class="font-bold">Follow Instructions</span>
+                                <p class="text-sm text-slate-600">The employer decides how work is organized.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Employer -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-indigo-500">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <i data-lucide="briefcase" class="text-indigo-500"></i> The Employer <span class="de-term text-sm ml-2">(Arbeitgeber)</span>
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex gap-3">
+                            <i data-lucide="check" class="text-green-500 shrink-0" size="20"></i>
+                            <div>
+                                <span class="font-bold">Pay Salary</span> <span class="de-term text-xs">(Lohnzahlungspflicht)</span>
+                                <p class="text-sm text-slate-600">Must be paid on time (usually end of month).</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <i data-lucide="check" class="text-green-500 shrink-0" size="20"></i>
+                            <div>
+                                <span class="font-bold">Protect Personality</span>
+                                <p class="text-sm text-slate-600">Protect against bullying (Mobbing) and ensure health safety.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <i data-lucide="check" class="text-green-500 shrink-0" size="20"></i>
+                            <div>
+                                <span class="font-bold">Provide Certificate</span> <span class="de-term text-xs">(Arbeitszeugnis)</span>
+                                <p class="text-sm text-slate-600">Must issue a reference letter upon request.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: TIME & MONEY -->
+        <div id="money" class="section-content hidden fade-in max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold mb-2">Time & Money</h2>
+            <p class="text-slate-500 mb-8 text-lg">Working hours and compensation rules.</p>
+
+            <div class="grid gap-6">
+                <!-- Working Hours Visualization -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-lg mb-4">Maximum Weekly Working Hours <span class="de-term text-sm font-normal">(Höchstarbeitszeit)</span></h3>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm mb-1 font-bold">
+                            <span>Industry, Office, Technical Staff</span>
+                            <span class="text-blue-600">45 Hours</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-4">
+                            <div class="bg-blue-600 h-4 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-sm mb-1 font-bold">
+                            <span>Trade, Construction, Hospitality</span>
+                            <span class="text-indigo-600">50 Hours</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-4">
+                            <div class="bg-indigo-600 h-4 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEW: Overtime vs Overwork Graphic -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+                    <h3 class="font-bold text-lg mb-4">Overtime vs. Overwork <span class="de-term text-sm font-normal">(Überstunden vs. Überzeit)</span></h3>
+                    <p class="text-sm text-slate-500 mb-4">The difference depends on the legal maximum limits.</p>
+                    
+                    <svg viewBox="0 0 800 200" class="w-full min-w-[600px]" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Background Line -->
+                        <rect x="50" y="80" width="700" height="40" rx="4" fill="#f1f5f9" />
+                        
+                        <!-- Zone 1: Agreed Hours (Green/Blue) -->
+                        <rect x="50" y="80" width="400" height="40" rx="4" fill="#3b82f6" />
+                        <text x="250" y="70" font-family="sans-serif" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="middle">Agreed Hours (e.g., 42h)</text>
+                        <text x="250" y="105" font-family="sans-serif" font-size="12" fill="white" font-weight="bold" text-anchor="middle">Standard Work</text>
+
+                        <!-- Zone 2: Overtime (Yellow) -->
+                        <rect x="450" y="80" width="150" height="40" fill="#eab308" />
+                        <text x="525" y="60" font-family="sans-serif" font-size="14" fill="#854d0e" font-weight="bold" text-anchor="middle">Overtime</text>
+                        <text x="525" y="75" font-family="sans-serif" font-size="12" fill="#854d0e" font-style="italic" text-anchor="middle">(Überstunden)</text>
+                        <text x="525" y="105" font-family="sans-serif" font-size="12" fill="white" font-weight="bold" text-anchor="middle">Limited by Contract (OR)</text>
+
+                        <!-- Divider Line: Legal Max -->
+                        <line x1="600" y1="40" x2="600" y2="140" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2" />
+                        <text x="600" y="30" font-family="sans-serif" font-size="12" fill="#dc2626" font-weight="bold" text-anchor="middle">LEGAL MAX (45h/50h)</text>
+
+                        <!-- Zone 3: Overwork (Red) -->
+                        <rect x="600" y="80" width="150" height="40" rx="4" fill="#ef4444" />
+                        <text x="675" y="60" font-family="sans-serif" font-size="14" fill="#991b1b" font-weight="bold" text-anchor="middle">Overwork</text>
+                        <text x="675" y="75" font-family="sans-serif" font-size="12" fill="#991b1b" font-style="italic" text-anchor="middle">(Überzeit)</text>
+                        <text x="675" y="105" font-family="sans-serif" font-size="12" fill="white" font-weight="bold" text-anchor="middle">Illegal unless urgent (ArG)</text>
+
+                        <!-- Bottom Legends -->
+                        <text x="250" y="150" font-family="sans-serif" font-size="12" fill="#64748b" text-anchor="middle">Basis: Contract</text>
+                        <text x="525" y="150" font-family="sans-serif" font-size="12" fill="#64748b" text-anchor="middle">Rule: +25% Payment or Time off</text>
+                        <text x="675" y="150" font-family="sans-serif" font-size="12" fill="#64748b" text-anchor="middle">Rule: Strict Limits & Protection</text>
+                    </svg>
+                </div>
+
+                <!-- Overtime Logic -->
+                <div class="bg-slate-800 text-white p-6 rounded-xl shadow-sm">
+                    <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                        <i data-lucide="alert-circle" class="text-yellow-400"></i>
+                        Compensation Rules
+                    </h3>
+                    <p class="mb-4 text-slate-300">Generally applies to both Overtime and Overwork.</p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-700 p-4 rounded text-center">
+                            <span class="block text-2xl font-bold text-green-400">+25%</span>
+                            <span class="text-sm">Salary Supplement</span>
+                        </div>
+                        <div class="bg-slate-700 p-4 rounded text-center flex items-center justify-center flex-col">
+                            <span class="block text-2xl font-bold text-blue-400">1:1</span>
+                            <span class="text-sm">Time off (Compensatory time)</span>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-xs text-center text-slate-400">Time off requires mutual agreement!</p>
+                </div>
+                
+                <!-- Holidays -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex items-center gap-4">
+                     <div class="bg-green-100 p-3 rounded-full text-green-700 font-bold text-xl">4W</div>
+                     <div>
+                         <h4 class="font-bold">Minimum Holidays</h4>
+                         <p class="text-sm text-slate-600">Until age 20: <span class="font-bold">5 Weeks</span>. <br>Holidays cannot be paid out in cash during employment.</p>
+                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: TERMINATION -->
+        <div id="termination" class="section-content hidden fade-in max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold mb-2">Termination</h2>
+            <p class="text-slate-500 mb-8 text-lg">Ending the contract properly.</p>
+
+            <!-- Sperrfrist Simulator -->
+            <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-red-500 mb-8">
+                <h3 class="font-bold text-lg mb-4">Protection Period Check <span class="de-term text-sm font-normal">(Sperrfristen)</span></h3>
+                <p class="text-sm text-slate-600 mb-4">Try these scenarios. Is the termination valid?</p>
+                
+                <div class="space-y-3">
+                    <!-- Scenario 1 -->
+                    <div class="p-3 border rounded bg-slate-50">
+                        <p class="font-semibold text-sm mb-2">Scenario: Employee breaks leg, boss fires him next day.</p>
+                        <div class="flex gap-2">
+                            <button onclick="checkScenario(this, false, 'Void! Sick leave is a protection period.')" class="px-3 py-1 bg-white border border-slate-300 rounded text-sm hover:bg-slate-100">Valid</button>
+                            <button onclick="checkScenario(this, true, 'Correct! Termination during sickness is void (nichtig).')" class="px-3 py-1 bg-white border border-slate-300 rounded text-sm hover:bg-slate-100">Void / Invalid</button>
+                        </div>
+                        <div class="feedback hidden mt-2 text-xs font-bold p-2 rounded"></div>
+                    </div>
+
+                    <!-- Scenario 2 -->
+                    <div class="p-3 border rounded bg-slate-50">
+                        <p class="font-semibold text-sm mb-2">Scenario: Employee steals money. Boss fires him immediately.</p>
+                        <div class="flex gap-2">
+                            <button onclick="checkScenario(this, true, 'Correct! This is immediate dismissal (Fristlose) for valid reasons.')" class="px-3 py-1 bg-white border border-slate-300 rounded text-sm hover:bg-slate-100">Valid</button>
+                            <button onclick="checkScenario(this, false, 'Incorrect. Theft destroys trust immediately.')" class="px-3 py-1 bg-white border border-slate-300 rounded text-sm hover:bg-slate-100">Void / Invalid</button>
+                        </div>
+                        <div class="feedback hidden mt-2 text-xs font-bold p-2 rounded"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-100 p-6 rounded-xl">
+                <h3 class="font-bold mb-2">Notice Periods <span class="de-term text-sm font-normal">(Kündigungsfristen)</span></h3>
+                <ul class="text-sm space-y-2">
+                    <li class="flex justify-between border-b border-slate-200 pb-1">
+                        <span>Probation period</span>
+                        <span class="font-bold">7 Days</span>
+                    </li>
+                    <li class="flex justify-between border-b border-slate-200 pb-1">
+                        <span>1st Year</span>
+                        <span class="font-bold">1 Month</span>
+                    </li>
+                    <li class="flex justify-between border-b border-slate-200 pb-1">
+                        <span>2nd - 9th Year</span>
+                        <span class="font-bold">2 Months</span>
+                    </li>
+                    <li class="flex justify-between">
+                        <span>10+ Years</span>
+                        <span class="font-bold">3 Months</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SECTION 5: QUIZ -->
+        <div id="quiz" class="section-content hidden fade-in max-w-2xl mx-auto">
+            <h2 class="text-3xl font-bold mb-6">Knowledge Check</h2>
+            <div class="text-sm text-slate-500 mb-4">Click the correct answer. If you are wrong, the correct answer will be shown.</div>
+            
+            <div id="quiz-container" class="space-y-6">
+                <!-- Question 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <p class="font-bold mb-4">1. Which law contains rules about maximum working hours and health safety?</p>
+                    <div class="space-y-2">
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" onclick="checkQuiz(this, false)">Code of Obligations (OR)</button>
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" data-correct="true" onclick="checkQuiz(this, true)">Labor Act (ArG)</button>
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" onclick="checkQuiz(this, false)">Penal Code (StGB)</button>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <p class="font-bold mb-4">2. An employee works 44 hours instead of the agreed 42 hours. What is this called?</p>
+                    <div class="space-y-2">
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" data-correct="true" onclick="checkQuiz(this, true)">Overtime (Überstunden)</button>
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" onclick="checkQuiz(this, false)">Overwork (Überzeit)</button>
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" onclick="checkQuiz(this, false)">Night work</button>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <p class="font-bold mb-4">3. Can you cancel holidays and pay money instead?</p>
+                    <div class="space-y-2">
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" onclick="checkQuiz(this, false)">Yes, always.</button>
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" data-correct="true" onclick="checkQuiz(this, true)">No, as long as employment continues, holidays must be taken as time off.</button>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <p class="font-bold mb-4">4. Who signs a Collective Labor Agreement (GAV)?</p>
+                    <div class="space-y-2">
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" onclick="checkQuiz(this, false)">Employee and Employer</button>
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" data-correct="true" onclick="checkQuiz(this, true)">Trade Unions and Employer Associations</button>
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" onclick="checkQuiz(this, false)">The State and the Company</button>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <p class="font-bold mb-4">5. What is the legal notice period during probation (Probezeit)?</p>
+                    <div class="space-y-2">
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" onclick="checkQuiz(this, false)">1 Month</button>
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" onclick="checkQuiz(this, false)">3 Days</button>
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" data-correct="true" onclick="checkQuiz(this, true)">7 Days</button>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <p class="font-bold mb-4">6. Who has to pay for necessary tools/equipment (e.g., laptop, safety boots)?</p>
+                    <div class="space-y-2">
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" onclick="checkQuiz(this, false)">The Employee</button>
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" data-correct="true" onclick="checkQuiz(this, true)">The Employer</button>
+                        <button class="quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50" onclick="checkQuiz(this, false)">50% / 50% split</button>
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="resetQuiz()" class="mt-8 px-6 py-2 bg-slate-800 text-white rounded font-bold hover:bg-slate-700">Reset Quiz</button>
+        </div>
+
+    </main>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Navigation Logic
+        function showSection(id) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(el => el.classList.add('hidden'));
+            // Show selected
+            document.getElementById(id).classList.remove('hidden');
+            
+            // Update Nav Buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-800', 'border-blue-500');
+                btn.classList.add('border-transparent');
+            });
+            document.getElementById('btn-' + id).classList.add('bg-slate-800', 'border-blue-500');
+            document.getElementById('btn-' + id).classList.remove('border-transparent');
+        }
+
+        // Accordion Logic
+        function toggleDetail(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
+        // Scenario Checker
+        function checkScenario(btn, isCorrect, msg) {
+            const feedbackEl = btn.parentElement.nextElementSibling;
+            feedbackEl.classList.remove('hidden', 'correct-bg', 'wrong-bg', 'text-green-800', 'text-red-800');
+            
+            if (isCorrect) {
+                feedbackEl.classList.add('correct-bg', 'text-green-800');
+                feedbackEl.innerText = msg;
+            } else {
+                feedbackEl.classList.add('wrong-bg', 'text-red-800');
+                feedbackEl.innerText = msg;
+            }
+        }
+
+        // Quiz Logic
+        function checkQuiz(btn, isCorrect) {
+            const parent = btn.parentElement;
+            const buttons = parent.querySelectorAll('button');
+            
+            // Find correct button in this group
+            let correctBtn = null;
+            buttons.forEach(b => {
+                if (b.dataset.correct === "true") correctBtn = b;
+            });
+
+            buttons.forEach(b => {
+                b.disabled = true; // Lock all
+            });
+
+            if (isCorrect) {
+                // User clicked correct
+                btn.classList.add('quiz-correct');
+                btn.innerHTML += ' ✓';
+            } else {
+                // User clicked wrong
+                btn.classList.add('quiz-wrong');
+                btn.innerHTML += ' ✗';
+                
+                // Highlight the correct one
+                if (correctBtn) {
+                    correctBtn.classList.add('quiz-correct');
+                    correctBtn.innerHTML += ' (Correct Answer)';
+                }
+            }
+        }
+
+        function resetQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            const buttons = quizContainer.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.disabled = false;
+                b.className = "quiz-btn w-full text-left p-3 border rounded hover:bg-slate-50";
+                // Remove checkmarks roughly
+                b.innerText = b.innerText.replace(' ✓', '').replace(' ✗', '').replace(' (Correct Answer)', '');
+            });
+        }
+    </script>
+</body>
+</html>
